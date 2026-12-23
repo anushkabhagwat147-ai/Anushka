@@ -1,193 +1,173 @@
+```html
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Perfect Match - Matrimonial Website</title>
-
-    <style>
-        body {
-            font-family: Arial;
-            background-color: #fff0f5;
-            margin: 0;
-            text-align: center;
-        }
-
-        header {
-            background-color: #c2185b;
-            color: white;
-            padding: 25px;
-        }
-
-        h1 {
-            margin: 0;
-        }
-
-        .container {
-            background: white;
-            width: 400px;
-            margin: 30px auto;
-            padding: 25px;
-            border-radius: 12px;
-            box-shadow: 0 0 10px gray;
-        }
-
-        input, select {
-            width: 90%;
-            padding: 10px;
-            margin: 8px;
-            border: 1px solid gray;
-            border-radius: 5px;
-        }
-
-        button {
-            background-color: #c2185b;
-            color: white;
-            padding: 12px 25px;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-        }
-
-        button:hover {
-            background-color: #880e4f;
-        }
-
-        .profile {
-            background: white;
-            margin: 15px auto;
-            padding: 15px;
-            width: 300px;
-            border-radius: 10px;
-        }
-
-        .profile img {
-            width: 120px;
-            height: 120px;
-            object-fit: cover;
-            border-radius: 50%;
-        }
-    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoulMate - Matrimonial Website</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
 <header>
-    <h1>Perfect Match ❤️</h1>
-    <p>Find Your Perfect Life Partner</p>
+    <div class="logo">SoulMate ❤️</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#register">Register</a>
+        <a href="#profiles">Profiles</a>
+        <a href="#about">About Us</a>
+    </nav>
+
+    <a href="#register" class="nav-btn">Join Now</a>
 </header>
 
-<div class="container">
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>Find Your Perfect Life Partner</h1>
 
-    <h2>Register Your Profile</h2>
+        <p>
+            Every love story is beautiful.
+            Let us help you find yours.
+        </p>
+
+        <a href="#register" class="main-btn">
+            Create Your Profile
+        </a>
+    </div>
+</section>
+
+<section class="welcome">
+    <h2>Welcome to SoulMate</h2>
+
+    <p>
+        A trusted platform to discover meaningful
+        relationships and find your perfect partner.
+    </p>
+</section>
+
+<section class="registration" id="register">
+
+    <h2>Create Your Profile</h2>
+
+    <p>Fill in your details to find your perfect match.</p>
 
     <form id="registerForm">
 
-        <input type="text" id="name"
-        placeholder="Enter Full Name" required>
+        <div class="form-grid">
 
-        <input type="file" id="photo"
-        accept="image/*" required>
+            <input type="text" id="name"
+            placeholder="Full Name" required>
 
-        <input type="number" id="age"
-        placeholder="Enter Age" min="18" max="100" required>
+            <input type="number" id="age"
+            placeholder="Age" min="18" max="100" required>
 
-        <input type="text" id="qualification"
-        placeholder="Enter Qualification" required>
+            <input type="file" id="photo"
+            accept="image/*" required>
 
-        <select id="gender" required>
-            <option value="">Select Gender</option>
+            <input type="text" id="height"
+            placeholder="Height (e.g. 5 ft 4 in)" required>
+
+            <input type="text" id="qualification"
+            placeholder="Qualification" required>
+
+            <input type="text" id="occupation"
+            placeholder="Occupation" required>
+
+            <input type="number" id="income"
+            placeholder="Annual Income (₹)" min="0" required>
+
+            <select id="gender" required>
+                <option value="">Select Gender</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+            </select>
+
+            <input type="text" id="caste"
+            placeholder="Caste" required>
+
+            <input type="text" id="religion"
+            placeholder="Religion" required>
+
+            <input type="text" id="language"
+            placeholder="Mother Tongue" required>
+
+            <select id="status" required>
+                <option value="">Marital Status</option>
+                <option>Never Married</option>
+                <option>Married</option>
+                <option>Divorced</option>
+                <option>Widowed</option>
+                <option>Other</option>
+            </select>
+
+            <input type="text" id="city"
+            placeholder="City" required>
+
+        </div>
+
+        <textarea id="about"
+        placeholder="Tell us something about yourself..."
+        required></textarea>
+
+        <button type="submit" class="submit-btn">
+            Register Now ❤️
+        </button>
+
+    </form>
+
+</section>
+
+<section class="profiles" id="profiles">
+
+    <h2>Discover Profiles</h2>
+
+    <p>Meet people who are looking for a meaningful relationship.</p>
+
+    <div class="search-box">
+        <input type="text" id="search"
+        placeholder="Search by name, city or religion">
+
+        <select id="filterGender">
+            <option value="">All Genders</option>
             <option>Male</option>
             <option>Female</option>
             <option>Other</option>
         </select>
 
-        <input type="text" id="caste"
-        placeholder="Enter Caste" required>
+        <button onclick="displayProfiles()">Search</button>
+    </div>
 
-        <input type="text" id="religion"
-        placeholder="Enter Religion" required>
+    <div class="profile-container" id="profileContainer">
 
-        <select id="status" required>
-            <option value="">Select Marital Status</option>
-            <option>Never Married</option>
-            <option>Married</option>
-            <option>Divorced</option>
-            <option>Widowed</option>
-            <option>Other</option>
-        </select>
+        <p>No profiles registered yet. Be the first to join!</p>
 
-        <br><br>
+    </div>
 
-        <button type="submit">Register Now</button>
+</section>
 
-    </form>
+<section class="about" id="about">
 
-</div>
+    <h2>About SoulMate</h2>
 
-<h2>Registered Profiles ❤️</h2>
+    <p>
+        SoulMate is a matrimonial platform designed
+        to bring people together and help them find
+        meaningful and lifelong relationships.
+    </p>
 
-<div id="profiles"></div>
+</section>
 
-<script>
+<footer>
+    <h2>SoulMate ❤️</h2>
+    <p>Made with Love | Find Your Perfect Match</p>
+    <p>© 2026 SoulMate Matrimonial Website</p>
+</footer>
 
-document.getElementById("registerForm")
-.addEventListener("submit", function(event) {
-
-    event.preventDefault();
-
-    let name = document.getElementById("name").value;
-    let age = document.getElementById("age").value;
-    let qualification =
-    document.getElementById("qualification").value;
-
-    let gender = document.getElementById("gender").value;
-    let caste = document.getElementById("caste").value;
-    let religion = document.getElementById("religion").value;
-    let status = document.getElementById("status").value;
-
-    let photo = document.getElementById("photo").files[0];
-
-    if (!photo) {
-        alert("Please upload a photo");
-        return;
-    }
-
-    let reader = new FileReader();
-
-    reader.onload = function() {
-
-        let profile = document.createElement("div");
-
-        profile.className = "profile";
-
-        let img = document.createElement("img");
-        img.src = reader.result;
-
-        profile.appendChild(img);
-
-        profile.innerHTML += `
-            <h3>${name}</h3>
-            <p>Age: ${age}</p>
-            <p>Qualification: ${qualification}</p>
-            <p>Gender: ${gender}</p>
-            <p>Caste: ${caste}</p>
-            <p>Religion: ${religion}</p>
-            <p>Marital Status: ${status}</p>
-        `;
-
-        document.getElementById("profiles")
-        .appendChild(profile);
-
-        alert("Registration Successful!");
-
-        document.getElementById("registerForm").reset();
-
-    };
-
-    reader.readAsDataURL(photo);
-
-});
-
-</script>
+<script src="script.js"></script>
 
 </body>
 </html>
+```
